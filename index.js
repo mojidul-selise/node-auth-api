@@ -7,6 +7,7 @@ import { connectDB } from './src/config/db.js';
 import { swaggerSpec } from './src/config/swagger.js';
 import authRoutes from './src/routes/auth.routes.js';
 import userRoutes from './src/routes/user.routes.js';
+import customerRoutes from './src/routes/customer.routes.js';
 import { errorHandler } from './src/middlewares/errorHandler.js';
 import 'dotenv/config';
 
@@ -23,6 +24,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/customers', customerRoutes);
 
 // Root route
 app.get('/', (req, res) => {
